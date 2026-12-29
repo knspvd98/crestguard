@@ -45,3 +45,14 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/*.pdf
+paper_kz/*.aux
+paper_kz/*.bbl
+paper_kz/*.blg
+paper_kz/*.log
+paper_kz/*.out
+paper_kz/*.toc
+paper_kz/*.fls
+paper_kz/*.fdb_latexmk
+paper_kz/*.synctex.gz
+paper_kz/*.pdf
+paper_kz/

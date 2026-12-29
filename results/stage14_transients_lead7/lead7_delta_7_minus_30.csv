@@ -1,0 +1,15 @@
+panel,method,delta_auc_7_minus_30,lo,hi
+all_7_failures,hinge,0.1497,-0.2449,0.5308
+all_7_failures,quadratic,0.0476,-0.3197,0.4218
+all_7_failures,M4,-0.0476,-0.1973,0.068
+all_7_failures,M2,-0.034,-0.1769,0.0884
+all_7_failures,M0,-0.0748,-0.2177,0.034
+all_7_failures,speed,0.0204,-0.2177,0.2247
+all_7_failures,speed_full,-0.0476,-0.2517,0.1293
+excl_2018_09_16_florence_4,hinge,-0.0833,-0.5625,0.3958
+excl_2018_09_16_florence_4,quadratic,-0.125,-0.5,0.25
+excl_2018_09_16_florence_4,M4,-0.0625,-0.25,0.0
+excl_2018_09_16_florence_4,M2,-0.0417,-0.1667,0.0
+excl_2018_09_16_florence_4,M0,-0.0833,-0.25,0.0
+excl_2018_09_16_florence_4,speed,0.0,-0.3333,0.25
+excl_2018_09_16_florence_4,speed_full,-0.0208,-0.3333,0.2089
