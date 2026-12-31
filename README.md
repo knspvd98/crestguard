@@ -1,83 +1,87 @@
 # CrestGuard
 
-Code, regression tests, and archived summary tables for evaluating Sentinel-1 SBAS InSAR screening on embankment dams and tailings facilities: length-matched validation, network-variance normalization (`M2`/`M4`), pre-event-only short-lead and nonlinear-transient tests, and verified-polygon forensic checks.
+CrestGuard uses Sentinel-1 radar to study how dams moved before they failed. The first case was Sardoba Dam in Uzbekistan, where the embankment gave way on 1 May 2020.
 
-![Missing-epoch SBAS variance bias and operational false-alarm rates](paper/figures/fig8_stage11_variance_far.png)
-*Synthetic epoch-drop variance inflation across 44 US control dams (left) and rolling operational false-alarm rates versus confirmed failures detected at in-sample thresholds (right).*
+![Sardoba before and after the breach. The star marks G2. The blue line shows the decline in seasonal deformation contrast from 2015/16 to 2019/20.](assets/sardoba.png)
 
-> All primary screening evaluations use strictly pre-event-only acquisition networks (`0` future-date leaks). Raw Sentinel-1 SLC stacks, Earthdata credentials, and unpublished manuscripts are not included in this repository.
+**The star marks G2**, a point in the breach zone. The Sentinel-2 maps show the waterline before and after the failure. The [radar analysis](results/stage0_4_sardoba/g2.csv) compares movement along two adjacent 150 m sections near the water’s edge and repeats the comparison farther inland.
 
-## Key Findings
+At G2, the contrast between those two measurements fell from **18.08 to 5.06 mm/year** over five consecutive June–March seasons. In the last full season before the breach, [G2 ranked 160th](results/stage0_4_sardoba/report.md) by absolute contrast.
 
-![Multi-stage study design and matched US benchmark](paper/figures/fig1_multi_stage_design.png)
-*Sample progression from single-site Central Asian transfer tests to the blinded, 1:3 length-matched 148-dam continental US benchmark.*
+The 90-day estimate rose from 1.28 to 8.08 mm/year when the window ended on 17 April instead of 24 March. With only eight observations in each window, the data could not establish sustained acceleration.
 
-| Check | Cohort | Main metric | Verdict |
-|---|---|---|---|
-| Length matching (`C30 - V30`) | US pilot vs. benchmark (`n = 132`) | ΔAUC `+0.120` → `+0.005` | Pilot gap did not replicate |
-| Missing-epoch SBAS bias (`15 → 10` epochs) | US controls (`n = 44`) | `M0` `+83.3%` → `M2` `+6.9%` | Pair-graph normalization removes most inflation |
-| Operational detection (`FAR ≈ 20 ep/100 dy`) | US geotech (`34` cases / `7` failures) | `M0`: `0/34` (`0/7`); `M2`/`M4`: `2/34` (`1/7`) | Low sensitivity at tolerable alarm rates |
-| Short-lead SBAS (`lead = 7 d`, `+54` VV scenes) | `7` failures + `21` matched controls | `hinge` `0.640` vs. `M4` `0.762` (Δ `-0.122`) | No gain over linear `M4`; non-Florence drops |
-| Internal holdout fusion | `82` US dams (same 148-dam cohort) | `0.758` → `0.553` (vs. InSAR `0.654`) | Multiphysics fusion overfit |
-| Tailings transfer | `33` TSFs (`131` windows) | 2D InSAR AUC `0.518–0.544` | Near chance (coherence confounder `0.741`) |
-| Large failures (`z = 17–19` polygons) | Toddbrook, Edenville, Swar Chaung, Spencer | SBAS / PS-InSAR / 12-day CCD | No confirmed precursors |
+At Sardoba, a logarithmic model reduced the forecast error for deformation contrast by 23% compared with simply carrying the last measurement forward. The simpler forecast had lower average error at [all five other sites](results/stage0_4_sardoba/rmse.csv).
 
-![Temporally restricted 49-dam multiphysics ablation](paper/figures/fig9_stage12_multiphysics_ablation.png)
-*Channel ablation by failure mechanism at `lead = 1 d` (left) and lead-time decay of time-varying channels versus the static pre-event InSAR cutoff benchmark (right).*
+[Full figure](paper/figures/fig2_sardoba_transfer.png). Maps contain modified Copernicus Sentinel-2 data (2020).
+
+## Edenville, Michigan
+
+[![Edenville Dam before and after the breach. The red outline marks the same section of the east embankment in both views.](assets/edenville.png)](paper/figures/fig_edenville_2020_journal.png)
+
+The east embankment of Edenville Dam failed on 19 May 2020. The image on the right shows the breach. The red outline on the left marks the same area before the failure.
+
+Even with the breach location known, [two radar analyses](results/large_dams_verified/verified_summary.json) disagreed on which way the embankment had moved. At that spot, SBAS estimated a median velocity of −6.33 mm/year along the satellite’s line of sight. Persistent scatterer InSAR gave +4.68 mm/year.
+
+## Choosing which dams to inspect
+
+The [US study](results/stage7_us_external/report.md) covered 148 dams. The main comparison matched 34 dams with reported geotechnical incidents to 98 controls with similar crest lengths.
+
+The [13 highest-ranked dams](results/stage7_us_external/inspection_budget.csv) out of 132 included **5 of the 34 incident sites**. Choosing 13 dams at random would have found 3.35 on average.
+
+Removing five of 15 observation dates at 44 control dams raised the raw score by a median of 83%. [Adjusting for the available image pairs](results/stage11_sbas_variance/epoch_drop_stress_test_summary.csv) cut that increase to 7%.
+
+The [adjusted score](results/stage11_sbas_variance/method_comparison_auc_far.csv) flagged **one of seven confirmed failures**. The threshold was set on the same data to allow about 20 false alarms per 100 dam-years.
+
+## Choosing where to inspect
+
+At [Voroshilovskoye, Kazakhstan](results/kz/README.md), the analysis ranked 25 m sections of the embankment by speed of movement. With a cutoff 30 days before the breach, the top section on each track included the estimated breach location. With a 180-day cutoff, both missed it.
+
+The two tracks observed a single failure. The other five sites in Kazakhstan have no verified outcomes, so their alerts cannot be classified as false alarms.
 
 <details>
-<summary>Example verified-polygon forensic diagnostic (Edenville Dam, 2020)</summary>
+<summary>Study data and methods</summary>
 
-![Edenville Dam 2020 forensic diagnostic](paper/figures/fig_edenville_2020_journal.png)
-*SE east-embankment breach zone (`z = 18`): localized SBAS ASC LOS trough (`-6.33` vs. `-0.69 mm/yr`) is contradicted by opposite-sign full-resolution PS-InSAR (`+4.68 mm/yr`, `n = 14`) and flat 12-day CCD (`z = +1.10`).*
+- [Central Asian sites and alternative inspection methods](results/stage5_transfer/)
+- [US pilot](results/stage6_us_pilot/) and [82-dam holdout](results/followup/stage9/)
+- [Tailings facilities](results/followup/stage10/) and [four case studies](results/large_dams_verified/)
+- [False alarms and missed failures](results/stage11_sbas_variance/method_comparison_auc_far.csv)
+- [Radar, optical imagery and hydrology](results/stage12_multiphysics_pilot/)
+- [Seven-day and 30-day comparisons](results/stage14_transients_lead7/README.md)
 
 </details>
 
-## Quickstart
+## Reproduce the results
 
-Tested on Python 3.12.
-
-### 1. Offline checks (archived tables, no raw SAR required)
+This example uses Python 3.12 and the archived scores for seven failures and 21 controls. No satellite downloads are needed.
 
 ```bash
 git clone https://github.com/knspvd98/crestguard.git
 cd crestguard
-python3 -m pip install -r requirements-replay.txt
-
-python3 scripts/evaluate_lead7_pilot.py --replay-archived
-python3 -m pytest -q tests/test_crest_transients.py tests/test_lead7_pilot.py
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-replay.txt pytest
+python scripts/evaluate_lead7_pilot.py --replay-archived
 ```
 
-### 2. 49-dam multiphysics replay
+The script recalculates the seven-day and 30-day results and checks them against [four archived tables](results/stage14_transients_lead7/).
 
-Use a fresh work directory containing the stage outputs directly:
+<details>
+<summary>Run the regression tests and the 49-dam study</summary>
 
 ```bash
-export CRESTGUARD_WORK_ROOT="$PWD/outputs"
-python3 scripts/replay_pilot.py
+python -m pytest -q tests/test_crest_transients.py tests/test_lead7_pilot.py
+CRESTGUARD_WORK_ROOT="$PWD/outputs" python scripts/replay_pilot.py
 ```
 
-### 3. Full Sentinel-1 SBAS / PS-InSAR / CCD processing
+The second command rebuilds the features and scores in `outputs/stage12_multiphysics_pilot/` and checks them against [four reference tables](results/stage12_multiphysics_pilot/). Use a fresh output directory.
 
-Full reprocessing requires `python3 -m pip install -e '.[dev,sbas]'`, raw Sentinel-1 SLC stacks, and NASA Earthdata / ASF credentials. Scripts are provided as a record of the conducted analyses rather than a turnkey operational service.
+</details>
 
-## Repository Layout
+<details>
+<summary>Work with raw Sentinel-1 scenes</summary>
 
-| Path | Contents |
-|---|---|
-| `scripts/` | SBAS processing, `M2`/`M4` variance normalization, GLS transient filtering, multiphysics evaluation, and verification scripts |
-| `src/` | Shared package modules |
-| `results/stage0_4_sardoba/`, `results/stage5_transfer/` | Central Asian transfer benchmarks |
-| `results/stage6_us_pilot/`, `results/stage7_us_external/` | US pilot (`n = 33`) and length-matched benchmark (`n = 148`) |
-| `results/followup/stage9/`, `results/followup/stage10/` | 82-dam internal holdout and 33 tailings dams |
-| `results/stage11_sbas_variance/` | Missing-epoch bias audit, `M2`/`M4` tables, and quality stratification |
-| `results/stage12_multiphysics_pilot/` | 49-dam pre-event-only multiphysics ablation and mask audit |
-| `results/stage13_ps_ccd_water_dams/`, `results/large_dams_verified/` | PS-InSAR, CCD, and verified polygons |
-| `results/stage14_transients_lead7/` | Nonlinear transient filter and `lead = 7 d` SBAS pilot (`n = 28`) |
-| `results/kz/` | Six-site Kazakhstan inspection replay ([`results/kz/README.md`](results/kz/README.md)) |
-| `paper/figures/` | Tracked summary figures |
-| `tests/` | Unit and regression tests |
+The [processing scripts](scripts/) use Sentinel-1 Single Look Complex (SLC) data. Install the extra dependencies with `python -m pip install -e '.[dev,sbas]'`. Download the raw scenes from the Alaska Satellite Facility using a NASA Earthdata account. Some analyses also require intermediate files that are unavailable in this repository.
 
-## Citation & License
+</details>
 
-MIT License. Citation metadata is provided in `CITATION.cff`. Research code is provided as-is for reproducibility and auditability.
+[Citation and license (MIT)](CITATION.cff)
