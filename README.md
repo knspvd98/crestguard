@@ -1,4 +1,4 @@
-# CrestGuard
+![CrestGuard — Sentinel-1 SBAS InSAR screening and forensic validation for embankment dams and tailings](assets/crestguard-banner.jpg)
 
 CrestGuard uses Sentinel-1 radar to study how dams moved before they failed. The first case was Sardoba Dam in Uzbekistan, where the embankment gave way on 1 May 2020.
 
